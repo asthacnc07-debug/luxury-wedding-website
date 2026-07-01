@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smoothing */
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #1a130d;
+  color: #2a211a;
+  /* clip (not hidden) so horizontal overflow is contained WITHOUT breaking
+     position: sticky used by the scroll-frame section */
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* When the door gate is locked, prevent scroll */
+body.is-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+@layer components {
+  /* Gold foil text */
+  .text-gold-foil {
+    background: linear-gradient(
+      110deg,
+      #a47e2b 0%,
+      #e8d2a6 22%,
+      #fff4d6 42%,
+      #c9a24b 58%,
+      #a47e2b 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gold-foil-shimmer {
+    animation: shimmer 7s linear infinite;
+  }
+
+  /* Hairline gold divider with center diamond */
+  .gold-rule {
+    position: relative;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(201, 162, 75, 0.7) 20%,
+      rgba(201, 162, 75, 0.7) 80%,
+      transparent
+    );
+  }
+  .gold-rule::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: #c9a24b;
+    box-shadow: 0 0 10px rgba(201, 162, 75, 0.7);
+  }
+
+  /* Glassmorphism luxury card */
+  .glass-card {
+    background: linear-gradient(
+      135deg,
+      rgba(247, 241, 230, 0.72),
+      rgba(239, 228, 210, 0.55)
+    );
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    border: 1px solid rgba(201, 162, 75, 0.35);
+    box-shadow: 0 8px 40px rgba(42, 33, 26, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .glass-dark {
+    background: linear-gradient(
+      135deg,
+      rgba(62, 14, 18, 0.55),
+      rgba(26, 19, 13, 0.45)
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(201, 162, 75, 0.4);
+  }
+
+  /* Cinematic vignette overlay */
+  .vignette::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 45%,
+      rgba(26, 19, 13, 0.45) 100%
+    );
+  }
+
+  .section-full {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Hide scrollbar but keep functionality */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}

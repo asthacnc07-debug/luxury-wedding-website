@@ -1,0 +1,11 @@
+node_modules
+.next
+.venv-img
+out
+.DS_Store
+*.log
+.env*.local
+.vercel
+next-env.d.ts
+media
+scripts/__pycache__
